@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PinSave – Download Pinterest Videos & APK | Free Pinterest Downloader</title>
+  <meta name="description" content="PinSave lets you download Pinterest videos instantly for free. No login required. Download our Android APK for the best experience. Fast, safe, and HD quality.">
+  <meta name="keywords" content="pinsave, pinsave apk, pinterest video downloader, download pinterest videos, pinterest downloader apk, save pinterest videos, free pinterest downloader">
+  <meta name="author" content="PinSave">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://soul-69-code.github.io/pinsave-website">
+
+  <!-- Open Graph (for social sharing) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PinSave – Download Pinterest Videos Instantly">
+  <meta property="og:description" content="Free Pinterest video downloader. No login. No ads. Download the Android APK for gallery saving.">
+  <meta property="og:url" content="https://soul-69-code.github.io/pinsave-website">
+  <meta property="og:site_name" content="PinSave">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PinSave – Download Pinterest Videos Instantly">
+  <meta name="twitter:description" content="Free Pinterest video downloader. No login. No ads. Download the Android APK for gallery saving.">
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PinSave",
+    "operatingSystem": "Android",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "Free Pinterest video downloader app. Download videos instantly with no login required.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #06080f;
+      --card: #0e1420;
+      --card2: #131b2a;
+      --red: #e11d48;
+      --red2: #be123c;
+      --red-dim: rgba(225,29,72,0.1);
+      --red-glow: rgba(225,29,72,0.35);
+      --text: #f1f5f9;
+      --muted: #64748b;
+      --border: rgba(255,255,255,0.07);
+      --green: #10b981;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* BG EFFECTS */
+    body::before {
+      content:'';
+      position:fixed;
+      top:-300px; left:50%;
+      transform:translateX(-50%);
+      width:900px; height:900px;
+      background:radial-gradient(circle, rgba(225,29,72,0.06) 0%, transparent 65%);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    /* NAV */
+    nav {
+      position:fixed;
+      top:0; left:0; right:0;
+      z-index:100;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 40px;
+      background:rgba(6,8,15,0.85);
+      backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family:'Syne',sans-serif;
+      font-size:20px;
+      font-weight:800;
+      background:linear-gradient(135deg,#fff 30%,var(--red));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      letter-spacing:1px;
+    }
+
+    .nav-links {
+      display:flex;
+      gap:32px;
+      list-style:none;
+    }
+
+    .nav-links a {
+      color:var(--muted);
+      text-decoration:none;
+      font-size:14px;
+      font-weight:500;
+      transition:color 0.2s;
+    }
+
+    .nav-links a:hover { color:var(--text); }
+
+    .nav-cta {
+      background:var(--red);
+      color:white !important;
+      padding:10px 22px;
+      border-radius:10px;
+      font-weight:600 !important;
+      transition:all 0.2s !important;
+      box-shadow:0 4px 15px var(--red-glow);
+    }
+    .nav-cta:hover { background:var(--red2) !important; transform:translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      position:relative;
+      z-index:1;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:120px 20px 80px;
+    }
+
+    .hero-badge {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:var(--red-dim);
+      border:1px solid rgba(225,29,72,0.25);
+      border-radius:100px;
+      padding:6px 16px;
+      font-size:12px;
+      font-weight:600;
+      color:var(--red);
+      letter-spacing:1px;
+      text-transform:uppercase;
+      margin-bottom:28px;
+      animation:fadeUp 0.6s ease both;
+    }
+
+    .hero h1 {
+      font-family:'Syne',sans-serif;
+      font-size:clamp(42px, 8vw, 80px);
+      font-weight:800;
+      line-height:1.05;
+      margin-bottom:20px;
+      animation:fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero h1 span {
+      background:linear-gradient(135deg,var(--red),#ff6b8a);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p {
+      font-size:18px;
+      color:var(--muted);
+      max-width:520px;
+      line-height:1.6;
+      margin-bottom:48px;
+      animation:fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-download-btn {
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:18px 40px;
+      background:linear-gradient(135deg,var(--red),var(--red2));
+      color:white;
+      text-decoration:none;
+      border-radius:16px;
+      font-family:'Syne',sans-serif;
+      font-size:18px;
+      font-weight:700;
+      box-shadow:0 6px 30px var(--red-glow);
+      transition:all 0.25s;
+      margin-bottom:16px;
+      animation:fadeUp 0.6s 0.3s ease both;
+    }
+    .hero-download-btn:hover { transform:translateY(-3px); box-shadow:0 10px 40px var(--red-glow); }
+
+    .search-hint {
+      font-size:12px;
+      color:var(--muted);
+      text-align:center;
+    }
+
+
+
+    /* APK SECTION */
+    .apk-section {
+      position:relative;
+      z-index:1;
+      padding:80px 20px;
+      text-align:center;
+    }
+
+    .apk-card {
+      max-width:500px;
+      margin:0 auto;
+      background:linear-gradient(135deg,#1a0810,#0e1420);
+      border:1px solid rgba(225,29,72,0.2);
+      border-radius:24px;
+      padding:48px 40px;
+      box-shadow:0 0 60px rgba(225,29,72,0.1);
+    }
+
+    .apk-icon {
+      width:72px; height:72px;
+      background:linear-gradient(135deg,#1a0a10,#2d0f1f);
+      border:1.5px solid rgba(225,29,72,0.3);
+      border-radius:20px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin:0 auto 20px;
+      font-size:32px;
+      box-shadow:0 0 30px var(--red-glow);
+    }
+
+    .apk-card h2 {
+      font-family:'Syne',sans-serif;
+      font-size:28px;
+      font-weight:800;
+      margin-bottom:8px;
+    }
+
+    .apk-card p {
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:32px;
+      line-height:1.6;
+    }
+
+    .apk-btn {
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:16px 36px;
+      background:linear-gradient(135deg,var(--red),var(--red2));
+      color:white;
+      text-decoration:none;
+      border-radius:14px;
+      font-family:'Syne',sans-serif;
+      font-size:16px;
+      font-weight:700;
+      box-shadow:0 6px 25px var(--red-glow);
+      transition:all 0.25s;
+      margin-bottom:16px;
+    }
+    .apk-btn:hover { transform:translateY(-2px); box-shadow:0 10px 35px var(--red-glow); }
+
+    .apk-meta {
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .apk-meta span {
+      display:flex;
+      align-items:center;
+      gap:5px;
+    }
+
+    /* HOW IT WORKS */
+    .section {
+      position:relative;
+      z-index:1;
+      padding:80px 20px;
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    .section-label {
+      font-size:11px;
+      font-weight:700;
+      letter-spacing:3px;
+      text-transform:uppercase;
+      color:var(--red);
+      margin-bottom:12px;
+      text-align:center;
+    }
+
+    .section-title {
+      font-family:'Syne',sans-serif;
+      font-size:clamp(28px,5vw,44px);
+      font-weight:800;
+      text-align:center;
+      margin-bottom:56px;
+      line-height:1.2;
+    }
+
+    .steps {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .step {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:32px 28px;
+      position:relative;
+      transition:border-color 0.2s, transform 0.2s;
+    }
+
+    .step:hover { border-color:rgba(225,29,72,0.3); transform:translateY(-4px); }
+
+    .step-num {
+      font-family:'Syne',sans-serif;
+      font-size:48px;
+      font-weight:800;
+      color:var(--red-dim);
+      line-height:1;
+      margin-bottom:16px;
+      background:linear-gradient(135deg,rgba(225,29,72,0.2),rgba(225,29,72,0.05));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .step-icon { font-size:32px; margin-bottom:14px; }
+    .step h3 { font-family:'Syne',sans-serif; font-size:18px; font-weight:700; margin-bottom:8px; }
+    .step p { color:var(--muted); font-size:14px; line-height:1.6; }
+
+    /* FEATURES */
+    .features {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:16px;
+    }
+
+    .feature {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:24px 22px;
+      transition:all 0.2s;
+    }
+
+    .feature:hover { border-color:rgba(225,29,72,0.25); transform:translateY(-3px); }
+
+    .feature-icon {
+      width:44px; height:44px;
+      border-radius:12px;
+      background:var(--red-dim);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:20px;
+      margin-bottom:14px;
+    }
+
+    .feature h4 { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; margin-bottom:6px; }
+    .feature p { color:var(--muted); font-size:13px; line-height:1.5; }
+
+    /* NOTICE */
+    .notice {
+      position:relative;
+      z-index:1;
+      max-width:700px;
+      margin:0 auto 80px;
+      padding:0 20px;
+    }
+
+    .notice-card {
+      background:rgba(234,179,8,0.06);
+      border:1px solid rgba(234,179,8,0.2);
+      border-radius:16px;
+      padding:24px 28px;
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+    }
+
+    .notice-icon { font-size:24px; flex-shrink:0; margin-top:2px; }
+    .notice-card h4 { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:#fbbf24; margin-bottom:6px; }
+    .notice-card p { color:#d4a04a; font-size:13px; line-height:1.6; }
+
+    /* FOOTER */
+    footer {
+      position:relative;
+      z-index:1;
+      border-top:1px solid var(--border);
+      padding:40px 20px;
+      text-align:center;
+    }
+
+    .footer-logo {
+      font-family:'Syne',sans-serif;
+      font-size:22px;
+      font-weight:800;
+      background:linear-gradient(135deg,#fff 30%,var(--red));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:16px;
+    }
+
+    .footer-links {
+      display:flex;
+      justify-content:center;
+      gap:24px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+    }
+
+    .footer-links a {
+      color:var(--muted);
+      text-decoration:none;
+      font-size:13px;
+      transition:color 0.2s;
+    }
+
+    .footer-links a:hover { color:var(--text); }
+
+    .footer-copy {
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(20px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding:16px 20px; }
+      .nav-links { display:none; }
+      .apk-card { padding:36px 24px; }
+      .search-btn { padding:14px 18px; font-size:13px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">PinSave</div>
+  <ul class="nav-links">
+    <li><a href="#download">Download</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#download" class="nav-cta">Get App</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✨ Free · No Login · No Ads</div>
+  <h1>Download <span>Pinterest</span><br>Videos Instantly</h1>
+  <p>The fastest and easiest way to save Pinterest videos directly to your gallery — free, no login, no ads.</p>
+
+  <a href="https://apkpure.com/pinsave-%E2%80%93-video-downloader-reel-saver/com.pinsave.app" class="hero-download-btn" target="_blank">
+    📥 Download Free App
+  </a>
+  <p class="search-hint">Android • Free • No ads</p>
+
+</section>
+
+<!-- APK DOWNLOAD -->
+<section class="apk-section" id="download">
+  <div class="apk-card">
+    <div class="apk-icon">📌</div>
+    <h2>Get the Android App</h2>
+    <p>Download faster, save directly to gallery, and enjoy a premium experience — all for free.</p>
+    <a href="https://apkpure.com/pinsave-%E2%80%93-video-downloader-reel-saver/com.pinsave.app" class="apk-btn" target="_blank">
+      📥 Download APK
+    </a>
+    <div style="display:block; margin-bottom:16px;"></div>
+    <div class="apk-meta">
+      <span>✅ v1.0</span>
+      <span>📅 March 2026</span>
+      <span>📱 Android 6+</span>
+      <span>🔒 No ads</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<div class="section" id="how">
+  <div class="section-label">Simple Process</div>
+  <h2 class="section-title">How It Works</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">📋</div>
+      <h3>Copy the Link</h3>
+      <p>Open Pinterest, find your video, tap Share and copy the link.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">🔗</div>
+      <h3>Paste It Here</h3>
+      <p>Paste your Pinterest link in the input box above or in the app.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">⬇️</div>
+      <h3>Download</h3>
+      <p>Hit Download and save your video instantly to your device.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="section" id="features">
+  <div class="section-label">Why PinSave</div>
+  <h2 class="section-title">Everything You Need</h2>
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <h4>Lightning Fast</h4>
+      <p>Videos download in seconds with our optimized server infrastructure.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📱</div>
+      <h4>Works Everywhere</h4>
+      <p>Use on any device — phone, tablet, or desktop browser.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔒</div>
+      <h4>No Login Required</h4>
+      <p>Just paste and download. No account, no sign up, no tracking.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🎥</div>
+      <h4>HD Quality</h4>
+      <p>Downloads the highest available quality from Pinterest automatically.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🚫</div>
+      <h4>Zero Ads</h4>
+      <p>Clean and distraction-free. No pop-ups, no banners, ever.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💾</div>
+      <h4>Save to Gallery</h4>
+      <p>Download the app and videos save directly to your phone gallery.</p>
+    </div>
+  </div>
+</div>
+
+<!-- NOTICE -->
+<div class="notice">
+  <div class="notice-card">
+    <div class="notice-icon">⚠️</div>
+    <div>
+      <h4>Important Notice</h4>
+      <p>PinSave is intended for personal use only. We do not host, store, or distribute any content from Pinterest. All videos are fetched directly from Pinterest's servers. Please respect copyright and only download content you have the right to save.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">PinSave</div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Contact</a>
+    <a href="https://instagram.com/pinsaveapp" target="_blank">Instagram</a>
+    <a href="https://discord.gg/pdRNZP3tqq" target="_blank">Discord</a>
+  </div>
+  <p class="footer-copy">© 2026 PinSave. Made for Pinterest lovers.</p>
+</footer>
+
+<script></script>
+
+</body>
+</html>
